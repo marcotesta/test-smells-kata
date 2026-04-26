@@ -41,7 +41,7 @@ class SetupAndStructureSmellsTest {
 
         @BeforeEach
         void setUp() {
-            account = new BankAccount("Alice", 50.0);
+            account = new BankAccount("Alice", "IT60X054280111", 50.0);
         }
 
         @Test
@@ -150,7 +150,7 @@ class SetupAndStructureSmellsTest {
 
         @BeforeAll
         static void setUp() {
-            account = new BankAccount("Bob", 100.0);
+            account = new BankAccount("Bob", "IT60X054280111", 100.0);
         }
 
         @Test

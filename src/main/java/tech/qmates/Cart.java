@@ -16,6 +16,10 @@ class Cart {
         items.add(item);
     }
 
+    public void removeItem(String item) {
+        items.remove(item);
+    }
+
     public List<String> getItems() {
         return Collections.unmodifiableList(items);
     }
@@ -26,6 +30,10 @@ class Cart {
 
     public boolean isEmpty() {
         return items.isEmpty();
+    }
+
+    public int itemCount() {
+        return items.size();
     }
 }
 
