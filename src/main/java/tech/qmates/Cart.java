@@ -12,9 +12,20 @@ class Cart {
         this.currency = currency;
     }
 
-    public void addItem(String item) { items.add(item); }
-    public List<String> getItems()   { return Collections.unmodifiableList(items); }
-    public String getCurrency()      { return currency; }
-    public boolean isEmpty()         { return items.isEmpty(); }
+    public void addItem(String item) {
+        items.add(item);
+    }
+
+    public List<String> getItems() {
+        return Collections.unmodifiableList(items);
+    }
+
+    public String getCurrency() {
+        return currency;
+    }
+
+    public boolean isEmpty() {
+        return items.isEmpty();
+    }
 }
 

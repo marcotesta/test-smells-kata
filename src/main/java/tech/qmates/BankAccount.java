@@ -9,8 +9,13 @@ class BankAccount {
         this.balance = initialBalance;
     }
 
-    public String getOwner()   { return owner; }
-    public double getBalance() { return balance; }
+    public String getOwner() {
+        return owner;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
 
     public void deposit(double amount) {
         if (amount <= 0) throw new IllegalArgumentException("Amount must be positive");

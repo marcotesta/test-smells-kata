@@ -13,10 +13,24 @@ class User {
         this.active = active;
     }
 
-    public String getUsername() { return username; }
-    public String getEmail()    { return email; }
-    public String getRole()     { return role; }
-    public boolean isActive()   { return active; }
-    public void deactivate()    { this.active = false; }
+    public String getUsername() {
+        return username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void deactivate() {
+        this.active = false;
+    }
 }
 
