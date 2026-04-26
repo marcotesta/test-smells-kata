@@ -17,7 +17,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
+import static tech.qmates.CartBuilder.aCart;
 
 class SetupAndStructureSmellsTest {
 
@@ -165,5 +169,114 @@ class SetupAndStructureSmellsTest {
         void balance_shouldBeInitialValue_whenNoOperationsAreDone() {
             assertEquals(100.0, account.getBalance());
         }
+    }
+
+    // =============================================================================
+    // KATA 6 — Irrelevant Setup › Fix con Test Data Builder
+    //
+    // Questo kata mostra come applicare il pattern Test Data Builder come fix
+    // per l'Irrelevant Setup del KATA 4.
+    //
+    // Il problema originale: per costruire un Cart o uno User bisogna fornire
+    // tutti i parametri del costruttore, anche quelli irrilevanti per il test.
+    // Il risultato è un setup pieno di dettagli che distraggono dall'intenzione.
+    //
+    // Il Test Data Builder risolve questo introducendo valori di default
+    // sensati per tutto ciò che non conta, e metodi named (with*) per
+    // impostare solo ciò che è rilevante per quel test specifico.
+    //
+    // Il tuo compito:
+    //   1. Osserva come CartBuilder e UserBuilder nascondono i dettagli
+    //      irrilevanti e rendono esplicita l'intenzione del test.
+    //   2. Completa UserBuilder aggiungendo i metodi mancanti: withEmail(),
+    //      withRole(), e inactive() seguendo lo stesso stile.
+    //   3. Scrivi un nuovo test che usi UserBuilder per verificare che
+    //      un utente disattivato non possa effettuare un ordine.
+    // =============================================================================
+    @Nested
+    class TestDataBuilderTest {
+
+        // Esempio già risolto: mostra come il builder rende evidente
+        // l'intenzione — "un carrello con almeno un item non è vuoto" —
+        // senza dettagli irrilevanti come valuta o numero esatto di item.
+        @Test
+        void cart_shouldNotBeEmpty_whenItHasAtLeastOneItem() {
+            Cart cart = aCart()
+                .withItem("any-item")
+                .build();
+
+            assertFalse(cart.isEmpty());
+        }
+
+        // Esempio già risolto: anche qui il builder rende chiaro che
+        // ciò che conta è che l'utente sia attivo e il carrello non vuoto.
+        // Username, email, valuta e nome dell'item sono rumore: restano nei default.
+        @Test
+        void canPlaceOrder_shouldReturnTrue_whenUserIsActiveAndCartIsNotEmpty() {
+            User user = UserBuilder.aUser()
+                .build();                             // default: utente attivo
+            Cart cart = aCart()
+                .withItem("any-item")
+                .build();
+
+            boolean result = new OrderService().canPlaceOrder(user, cart);
+
+            assertTrue(result);
+        }
+
+        // TODO: scrivi un test che verifichi che un utente inattivo
+        //       non possa effettuare un ordine, usando UserBuilder.inactive()
+    }
+}
+
+class CartBuilder {
+    private String currency = "EUR";                  // default: irrilevante per la maggior parte dei test
+    private final List<String> items = new ArrayList<>();
+
+    public static CartBuilder aCart() {
+        return new CartBuilder();
+    }
+
+    public CartBuilder withCurrency(String currency) {
+        this.currency = currency;
+        return this;
+    }
+
+    public CartBuilder withItem(String item) {
+        this.items.add(item);
+        return this;
+    }
+
+    public CartBuilder empty() {
+        this.items.clear();
+        return this;
+    }
+
+    public Cart build() {
+        Cart cart = new Cart(currency);
+        items.forEach(cart::addItem);
+        return cart;
+    }
+}
+
+class UserBuilder {
+    private String username = "any-user";             // default: irrilevante
+    private String email    = "user@example.com";     // default: irrilevante
+    private String role     = "customer";             // default: irrilevante
+    private boolean active  = true;                   // default: attivo
+
+    public static UserBuilder aUser() {
+        return new UserBuilder();
+    }
+
+    public UserBuilder withUsername(String username) {
+        this.username = username;
+        return this;
+    }
+
+    // TODO: aggiungi withEmail(), withRole(), inactive()
+
+    public User build() {
+        return new User(username, email, role, active);
     }
 }
